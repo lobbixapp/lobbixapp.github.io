@@ -1249,3 +1249,4 @@ const VER=[...document.scripts].map(x=>x.src.match(/app\.js\?v=(\w+)/)?.[1]).fin
  if(VNEW&&!document.querySelector('dialog[open]')&&!DIRTY&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName||'')&&Date.now()-(+mem.get('ver')||0)>9e5){mem.set('ver',String(Date.now()));again()}};setInterval(verGo,2e4);document.addEventListener('visibilitychange',verGo);
 setInterval(()=>{if((!document.hidden||S.role!='guest')&&!$('dlg').open&&S.role!='login'&&!document.activeElement?.closest?.('select'))load(true).then(()=>{if(S.v=='hotels'&&S.role=='admin')hotels(true);if(hkOn()&&Date.now()-HKT>9e3)hkGo();if(S.v=='stays'&&S.dt=='wake'&&!$('dlg').open)wkGo()})},5000);
 }
+// layout fix: room counts fit the pop-up
