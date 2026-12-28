@@ -1,0 +1,19 @@
+name: Guest service smoke test
+on:
+  push:
+    branches: [fix/tasks-super-admin-access]
+permissions:
+  contents: read
+jobs:
+  guest:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node tests/guest.cjs && node tests/permissions.cjs
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/qa"
+          "$RUNNER_TEMP/qa/bin/pip" install playwright==1.52.0
+          "$RUNNER_TEMP/qa/bin/python" tests/browser.py
