@@ -74,4 +74,30 @@ main{padding:22px 26px 40px}.fil{margin-inline:0;padding-inline:3px}.bd{display:
 .st2[data-t=hotel]>:not([data-p=hotel]),.st2[data-t=amen]>:not([data-p=amen]),.st2[data-t=ask]>:not([data-p=ask]),.st2[data-t=rem]>:not([data-p=rem]),.st2[data-t=qr]>:not([data-p=qr]){display:none}.aml{display:grid;gap:0 18px;margin-top:8px}.aml .fd{display:none;margin-bottom:10px}.aml div:has(:checked) .fd{display:block}
 @media(min-width:620px){.aml{grid-template-columns:1fr 1fr}}@media(min-width:900px){.h3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1100px){.hg{grid-template-columns:minmax(0,1fr) 340px}.live{padding:20px 22px}}@media(prefers-reduced-motion:reduce){.rm .tp{animation:none!important}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body><div id="root"></div><dialog id="dlg"></dialog><div id="toast" role="status"></div><noscript>Lobbi Tasks needs JavaScript.</noscript><script src="app.js?v=guest20261227a" defer></script></body></html>
+/* Only the guest experience uses the blue hotel palette. */
+body.v-guest{--ac:#234e80;--ink:#132f4d;--mut:#405975;--line:#bbcfe1;--card:#f9fcff;background:linear-gradient(155deg,#dceaf7,#f6f9fb 70%) fixed;color:var(--ink)}
+.v-guest .gt{position:relative;isolation:isolate;background:linear-gradient(120deg,#18395e,#466f9c);border-radius:0 0 24px 24px;box-shadow:0 8px 22px #203f641a;align-items:center}
+.v-guest .gt p{opacity:1;overflow-wrap:anywhere}
+.v-guest .gt>div{min-width:0}
+.v-guest .pn,.v-guest .yr,.v-guest .kd{background:linear-gradient(155deg,#fff,#eef5fb);border:1px solid #fff;box-shadow:0 4px 9px #284c7012,inset 0 -2px 3px #b5cbdf45;border-radius:18px}
+.v-guest .pn{padding:20px}
+.v-guest .pn h1{font-size:clamp(22px,5vw,30px);line-height:1.15}
+.v-guest .pn .tip{font-size:15px;color:var(--mut);margin-top:9px}
+.v-guest .pri,.v-guest .gtm [aria-pressed=true]{background:linear-gradient(#386797,#214975);color:white;border-color:#28517e;box-shadow:inset 0 2px 4px #ffffff42,0 3px 6px #193c6021}
+.v-guest .compose{display:flex;gap:6px;align-items:center;background:white;border:1px solid #afc5da;border-radius:18px;padding:4px}
+.v-guest .compose .fd{min-width:0;flex:1;border:0;box-shadow:none;background:transparent;margin:0;height:46px;padding:0 10px;font-size:16px}
+.v-guest .compose button{min-width:48px;min-height:46px;border-radius:14px;font-size:21px}
+.v-guest :focus-visible{outline:3px solid #bb5d05;outline-offset:2px}
+.v-guest .kd b{overflow-wrap:anywhere}
+.v-guest .kd svg{background:linear-gradient(145deg,white,var(--cs));box-shadow:inset 0 -2px 3px #234e8017,0 2px 4px #21497514}
+.v-guest .gtm{display:flex;flex-wrap:wrap;gap:4px}
+.v-guest .gtm button{min-height:44px;flex:1;padding:6px;font-size:clamp(13px,3.6vw,16px)}
+.v-guest .yr{padding:15px}
+.v-guest .bell{display:block;position:relative;width:72px;height:62px;flex:none;filter:drop-shadow(0 5px 4px #132d4c55)}
+.v-guest .bell:before,.v-guest .bell:after{position:absolute;content:""}
+.v-guest .bell:before{bottom:11px;left:6px;width:60px;height:34px;border-radius:40px 40px 6px 6px;background:radial-gradient(ellipse at 32% 16%,#fffce7 1%,transparent 31%),linear-gradient(110deg,#91562b,#fbd59b 26%,#fff1ce 42%,#ba7c3e 74%,#f5c885);box-shadow:inset 0 -4px 4px #8b562d82,0 3px 0 #764322}
+.v-guest .bell:after{width:16px;height:7px;left:28px;top:8px;background:linear-gradient(120deg,#ffe4ac,#b87737);border-radius:6px;box-shadow:0 3px 0 -1px #96562c}
+.v-guest .bell{background:linear-gradient(90deg,#172d47,#7696b5,#172e46) center bottom/100% 8px no-repeat;border-radius:8px}
+@media(max-width:899px){.v-guest .gw.two .kd{min-height:clamp(64px,11svh,96px);padding:9px;gap:8px;flex-direction:row;align-items:center;font-size:15px;line-height:1.2}.v-guest .gw.two .kd svg{width:20px;height:20px;padding:6px;flex:none}.v-guest .gw.two .kg{grid-template-columns:repeat(2,minmax(0,1fr))}.v-guest .gw.two{padding-bottom:calc(80px + env(safe-area-inset-bottom))}.v-guest .gw.two .gt{gap:8px}.v-guest .gw.two .gt .glogo{display:block;max-width:80px;max-height:32px;grid-column:2}.v-guest .gw.two .gt .glogo~p:first-of-type{display:none}}
+@media(max-width:370px){.v-guest .gw.two .kd{font-size:14px;padding:6px;gap:5px}.v-guest .gtm button{padding:3px;font-size:13px}}
+</style></head><body><div id="root"></div><dialog id="dlg"></dialog><div id="toast" role="status"></div><noscript>Lobbi Tasks needs JavaScript.</noscript><script src="app.js?v=guest20261227b" defer></script></body></html>
