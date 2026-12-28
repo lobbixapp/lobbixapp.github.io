@@ -1244,7 +1244,15 @@ const pic1=async f=>{const u=URL.createObjectURL?await new Promise((k,n)=>{const
 $('dlg').addEventListener('change',e=>{if(e.target.id=='phf'&&e.target.files[0]){const f=F;pic1(e.target.files[0]).then(d=>{if(F==f){F.ph=d;sheet()}},()=>{if(F==f)$('er').textContent='That picture did not work. Try another one.'});return}if(e.target.id=='tm'){F.tm=e.target.value||'0:0';sheet()}});
 addEventListener('hashchange',()=>/^#go-/.test(location.hash)?glIn(location.href):location.reload());
 
-(async()=>{const sv=fnc('account').then(x=>{SVC=x||{};if(S.role=='login'&&['hotel','first','name','pin','admin','owner'].includes(mode)&&!$('lg').contains(document.activeElement))login($('le')?.textContent||'',mode);else trLoad()}).catch(()=>{});if(M&&TK&&!location.search&&!location.hash)history.replaceState(null,'',location.pathname+'?m='+M+'#staff');if(!M||(!location.search.includes('m=')&&!location.hash))return login('',/^#admin/.test(location.hash)?'admin':'first');try{INFO=await rpc('guest_info',{p_motel:M})||{};LOGO=INFO.logo||'';extras();brand()}catch{OFF=true}$('off').hidden=!OFF;
+(async()=>{const params=new URLSearchParams(location.search);
+ if(M&&params.has('m')&&(!location.hash||location.hash==='#guest')&&!['cards','id','idback','b','j'].some(k=>params.has(k))){
+  const dest=new URL('./tasks/',location.href);
+  dest.searchParams.set('m',M);
+  const room=params.get('r')||params.get('room');
+  if(room&&/^[\w-]{1,8}$/.test(room))dest.searchParams.set('r',room);
+  return location.replace(dest.href)
+ }
+ const sv=fnc('account').then(x=>{SVC=x||{};if(S.role=='login'&&['hotel','first','name','pin','admin','owner'].includes(mode)&&!$('lg').contains(document.activeElement))login($('le')?.textContent||'',mode);else trLoad()}).catch(()=>{});if(M&&TK&&!location.search&&!location.hash)history.replaceState(null,'',location.pathname+'?m='+M+'#staff');if(!M||(!location.search.includes('m=')&&!location.hash))return login('',/^#admin/.test(location.hash)?'admin':'first');try{INFO=await rpc('guest_info',{p_motel:M})||{};LOGO=INFO.logo||'';extras();brand()}catch{OFF=true}$('off').hidden=!OFF;
  {const u=new URLSearchParams(location.search),t=u.get('id');if(t&&/^[0-9a-f]{24}$/.test(t)&&INFO.name)return idPg(t,u.has('idback'))}
  if(INV){try{IV=await rpc('invite_see',{p_code:INV})}catch{IV={error:1}}S.v='staff';if(IV.error){IV=null;INV='';return login('This invite is old or was already used. Ask for a new one.','first')}return login('','inv')}
  if(/^#admin/.test(location.hash)&&!TK)return login('','admin');

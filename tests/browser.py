@@ -12,6 +12,8 @@ with sync_playwright() as p:
   def route(r):
    if r.request.method=='OPTIONS':return r.fulfill(status=204,headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*','Access-Control-Allow-Methods':'POST,GET,OPTIONS'})
    url=r.request.url.split('?')[0]
+   if url=='https://local.test/':return r.fulfill(path='index.html',content_type='text/html')
+   if url=='https://local.test/app.js':return r.fulfill(path='app.js',content_type='application/javascript')
    if url.endswith('/tasks/'):return r.fulfill(path='tasks/index.html',content_type='text/html')
    if url.endswith('/app.js'):return r.fulfill(path='tasks/app.js',content_type='application/javascript')
    k=url.split('/')[-1]
@@ -20,10 +22,15 @@ with sync_playwright() as p:
    data={'guest_info':dict(name='Demo Inn',room_ok=True,members=True,checkin=True,off=[],extras=[]),'guest_enter':dict(name='Lee Test'),'guest_who':state.get('name'),'guest_mine':[],'guest_send':{'id':1}}.get(k)
    return r.fulfill(body=json.dumps(data),content_type='application/json',headers={'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'*'})
   page.route('**/*',route)
-  page.goto('https://local.test/tasks/?m=sample&r=101')
+  page.goto('https://local.test/?m=sample',wait_until='commit')
+  page.wait_for_selector('#gn')
+  assert page.locator('#rf input').count()==2
+  assert not page.input_value('#rn')
+  assert not any(x in page.inner_text('body').lower() for x in ['sign in','check in','booking','reservation','i work here'])
+  page.goto('https://local.test/?m=sample&r=101',wait_until='commit')
   page.wait_for_selector('#gn')
   assert page.locator('#rn').input_value()=='101'
-  page.fill('#gn','Lee');page.fill('#gl','Test');page.click('#rf button');page.wait_for_selector('#gf')
+  page.fill('#gn','Lee');page.click('#rf button');page.wait_for_selector('#gf')
   assert page.evaluate('document.body.scrollWidth')<=width
   print(width,page.evaluate('''()=>[document.body.scrollWidth,document.body.scrollHeight,document.querySelector('#kl').getBoundingClientRect().bottom,document.querySelector('nav').getBoundingClientRect().top]'''))
   page.fill('#gf','Can I borrow a charger?');page.click('.compose button')

@@ -27,7 +27,7 @@ const rpc=async (k,p)=>{
   throw Error(k)
 }
 const noop=()=>{}, draw=noop,translate=noop,task=noop,poke=noop,shut=noop,t=x=>x,
-  fields={'#rn':{value:'101'},'#gn':{value:'Lee'},'#gl':{value:'Test'},'.err':{}},
+  fields={'#rn':{value:'101'},'#gn':{value:'Lee'},'.err':{}},
   $=key=>fields[key],document={activeElement:{blur:noop}},mem={set:noop},sheet=noop,busy=(b,fn)=>fn()
 ${between('async function gLoad()', 'const phoneB=')}
 ${between('async function sendG(', 'const photo=')}
@@ -50,7 +50,7 @@ for(const initial of ['login','out','over',null]){
   if(initial){
     assert.match(gDraw(),/id="rf"/)
     await enter()
-    assert.deepEqual(entry,{p_motel:M,p_room:'101',p_name:'Lee Test',p_guest:G})
+    assert.deepEqual(entry,{p_motel:M,p_room:'101',p_name:'Lee',p_guest:G})
   }
   assert.equal(GS,'')
   assert.equal(P.off,0)
