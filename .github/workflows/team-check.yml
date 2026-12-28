@@ -1,0 +1,15 @@
+name: Verify team account state
+on:
+  push:
+    branches: [fix/team-status-verification]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --check app.js && node tests/team-status.cjs
