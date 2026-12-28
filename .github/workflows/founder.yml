@@ -1,0 +1,19 @@
+name: Founder dashboard checks
+on:
+  push:
+    branches: [design/founder-overview]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --check app.js && node tests/founder.cjs
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/qa"
+          "$RUNNER_TEMP/qa/bin/pip" install playwright==1.52.0
+          "$RUNNER_TEMP/qa/bin/python" tests/founder.py
