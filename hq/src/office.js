@@ -27,7 +27,7 @@ export function createOffice(canvas,labels,{onPick,motion=true}){
   else if(tall){const side=Math.ceil((n-2)/2),step=14,top=-(side+1)/2*step;a.push([0,top]);for(let i=0;i<n-2;i++){a.push([(i%2?1:-1)*8.6,top+(Math.floor(i/2)+1)*step])}a.push([0,top+(side+1)*step])}
   else{const k=Math.max(1,n/10);for(let i=0;i<n;i++){const t=-Math.PI/2+i/n*Math.PI*2;const y=Math.sin(t);a.push([Math.cos(t)*21.5*k,Math.sign(y)*Math.pow(Math.abs(y),.6)*17.5*k])}}return a}
  function build(st){sig=JSON.stringify([st.depts.map(d=>[d.id,d.color,d.name]),st.emps.map(e=>[e.id,e.dept,e.look])]);shape=canvas.clientHeight>canvas.clientWidth*1.05?'t':'w';
-  S.remove(world);world=new THREE.Group();S.add(world);rooms={};people={};picks=[];pulses=[];walls=[];solid=[];slots=[];fresh=true;labels.replaceChildren();
+  S.remove(world);world=new THREE.Group();S.add(world);rooms={};people={};picks=[];pulses=[];walls=[];solid=[];slots=[];fresh=true;follow=null;labels.replaceChildren();
   // heart
   core=new THREE.Group();world.add(core);const dark=M('#24403b',{metalness:.5,roughness:.4}),rim=new THREE.MeshBasicMaterial({color:'#5ff5d6'}),silver=M('#c9d4d1',{metalness:.85,roughness:.28});
   const cs=shape=='t'?.62:1;core.scale.setScalar(cs);cyl(4.6,4.9,.35,dark,0,-.32,0,core,56);cyl(3.5,3.7,.35,M('#305a52',{metalness:.45,roughness:.35}),0,-.02,0,core,56);
@@ -97,12 +97,12 @@ export function createOffice(canvas,labels,{onPick,motion=true}){
   const mt=st.meetings.find(m=>m.state=='running'),mw=mt||st.meetings.find(m=>m.state=='waiting'),mr=rooms['~meet'];mr.lbl.children[2].textContent=mt?'In use':mw?'Starting '+(st.next||'soon'):'';mr.lbl.dataset.m=mt?'working':'';screen(mr,mw?st.emps.filter(e=>e.seat).length:0,mt?1:0,0,false,'people');
   // a light runs from a room to the heart only when something new was really recorded
   if(old&&motion){const seen=old.events[0]?.id||0;st.events.filter(v=>v.id>seen&&v.emp).slice(0,6).forEach((v,i)=>{const p=people[v.emp];if(p)setTimeout(()=>pulse(p.room),i*260)})}wake()}
- const say=p=>{const e=p.e,m=p.mode,w=p.slot?'On a break':WORD[m];p.lbl.children[2].textContent=m=='working'?(e.task.doing||'Working'):w;p.lbl.setAttribute('aria-label',`${e.name}, ${e.role}. ${w}`)};
+ const say=p=>{const e=p.e,m=p.mode,w=p.slot||p.guest?'On a break':WORD[m];p.lbl.children[2].textContent=m=='working'?(e.task.doing||'Working'):w;p.lbl.setAttribute('aria-label',`${e.name}, ${e.role}. ${w}`)};
  // ---- break time
- const leave=p=>{const v=p.guest;if(v){p.guest=null;leave(v);walk(v,{p:v.home,r:0});say(v)}const s=p.slot;if(!s)return;s.by=null;if(s.host)s.host.guest=null;p.slot=null;p.cup.visible=p.talk.visible=false};
+ const leave=p=>{const v=p.guest;if(v){p.guest=null;leave(v);walk(v,{p:v.home,r:0});say(v)}const s=p.slot;if(!s)return;s.by=null;if(s.host){s.host.guest=null;say(s.host)}p.slot=null;p.cup.visible=p.talk.visible=false};
  function roam(p,t,now){p.next=t+(35+Math.random()*50)*1000;const was=p.slot;leave(p);let s=null;const all=Object.values(people),x=Math.random();
   if(!(was&&x<.4)&&all.filter(q=>q.slot).length<Math.max(2,all.length*.65)){const wait=slots.filter(q=>!q.by&&q.mate?.by&&q!=was),free=slots.filter(q=>!q.by&&q!=was),host=all.filter(q=>q!=p&&q.free&&!q.slot&&!q.guest&&!q.path.length&&q.home);
-   if(wait.length&&x<.75)s=wait[Math.floor(Math.random()*wait.length)];else if(host.length&&x>.88&&!now){const h=host[Math.floor(Math.random()*host.length)];s={p:h.home.clone().add(V(0,0,2.25)),r:Math.PI,pose:'chat',host:h};h.guest=p;h.next=Math.max(h.next,p.next+4000)}else if(free.length)s=free[Math.floor(Math.random()*free.length)]}
+   if(wait.length&&x<.75)s=wait[Math.floor(Math.random()*wait.length)];else if(host.length&&x>.88&&!now){const h=host[Math.floor(Math.random()*host.length)];s={p:h.home.clone().add(V(0,0,2.25)),r:Math.PI,pose:'chat',host:h};h.guest=p;say(h);h.next=Math.max(h.next,p.next+4000)}else if(free.length)s=free[Math.floor(Math.random()*free.length)]}
   if(!s){if(was)walk(p,{p:p.home,r:0});return say(p)}
   s.by=p;p.slot=s;if(s.mate?.by)s.mate.by.next=Math.max(s.mate.by.next,p.next-3000);if(now){p.g.position.copy(s.p);p.g.rotation.y=s.r;p.path=[]}else walk(p,s);say(p)}
  const here=p=>p&&!p.path.length;
