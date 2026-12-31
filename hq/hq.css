@@ -40,3 +40,5 @@ dl.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 16px}dl.kv dt{color:va
 .wh h2{outline:none}
 #say{z-index:1;background:rgba(10,24,21,.93);border-radius:10px;padding:10px 14px}#say[hidden]{display:none}#say p{text-shadow:none}#say button{margin-bottom:3px}#labels[data-sky=day]~#top .brand{background:var(--night);border-radius:10px;padding:2px 14px 2px 8px}
 .ms.me small{color:#b9cbc6}
+
+.ibh{align-items:center;gap:10px;margin-bottom:8px}.ibh small{display:block}.ibi{border-top:1px solid #dbe4e1;padding:10px 0}.ibi small{display:block}.ibi p{margin:4px 0;white-space:pre-line}
