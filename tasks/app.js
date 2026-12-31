@@ -360,6 +360,13 @@ document.addEventListener('submit',e=>{e.preventDefault();const f=e.target,b=$('
  if(f.id=='s4')return busy(b,async()=>{const p={};$$('[data-am]:checked',f).forEach(c=>{p[c.dataset.am]=$(`[data-ad="${c.dataset.am}"]`,f).value.replace(/[<>"`]/g,'').trim()});const q=await rpc('admin_amen',{p_token:TK,p});if(q?.error){$('.err',f).textContent=t(BAD);return}document.activeElement?.blur();await sLoad();toast('Saved.')})});
 navigator.serviceWorker?.addEventListener?.('message',e=>{const m=String(e.data?.go||'').match(/^\.\/\?m=([a-z0-9-]+)#go-([a-z]-[\w-]{0,40})$/);if(m){if(TK&&ME.id)openLink(m[1]+'|'+m[2]);else mem.set('go',m[1]+'|'+m[2])}});
 addEventListener('hashchange',()=>location.reload());
+// a page left open picks up a new version by itself: only when nobody is typing, choosing or watching something, and once for each version
+const VER=($('script[src*="app.js?v="]')?.src.match(/v=(\w+)/)||[])[1]||'';let TOUCH=Date.now(),NEWV='',VAT=0;
+['pointerdown','keydown','scroll'].forEach(e=>addEventListener(e,()=>TOUCH=Date.now(),{passive:true,capture:true}));
+const calm=()=>!dlg.open&&!['in','setup','assign','load'].includes(P.name)&&!$$('input:not([type=checkbox]),textarea').some(x=>x==document.activeElement||x.value);
+const renew=back=>{if(!NEWV||!calm()||!back&&Date.now()-TOUCH<6e4)return;try{if(sessionStorage.getItem('lt-v')==NEWV)return;sessionStorage.setItem('lt-v',NEWV)}catch{return}location.reload()};
+async function verGo(back){if(!VER)return;if(!NEWV&&Date.now()-VAT>(back?3e4:3e5)){VAT=Date.now();try{const q=await fetch('./index.html',{cache:'no-store'});if(q.ok){const v=((await q.text()).match(/app\.js\?v=(\w+)/)||[])[1];if(v&&v!=VER)NEWV=v}}catch{}}renew(back)}
+setInterval(()=>{if(!document.hidden)verGo()},3e4);document.addEventListener('visibilitychange',()=>{if(!document.hidden)verGo(true)});addEventListener('pageshow',e=>{if(e.persisted)verGo(true)});
 (async()=>{TK=mem.get('tk');const g=location.hash.match(/^#go-([a-z]-[\w-]{0,40})$/);if(g&&M){mem.set('go',M+'|'+g[1]);history.replaceState(null,'','?m='+M+'#staff')}
  if(location.hash=='#staff'||g){const h=mem.get('hotel');if(TK&&!U.get('j')){if(h)M=h;P=LAND();draw();await sLoad();pushSync()}else if(U.get('j')&&M){try{I=await rpc('guest_info',{p_motel:M,p_room:null})||{}}catch{}P={name:'in',mode:'join'};draw()}else{TK='';go('in')}}
  else{const room=U.get('r')||'';P={name:'guest',entering:true,room:/^[\w-]{1,8}$/.test(room)?room:''};if(M){rpc('guest_open',{p_motel:M}).catch(()=>{})}M?await gLoad():draw()}
